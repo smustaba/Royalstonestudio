@@ -540,3 +540,101 @@ footer h3{
  .video-heading{margin-top:48px}
 }
 @media(prefers-reduced-motion:reduce){.project-slide,.work-photo img{transition:none}}
+
+
+/* ROYAL STONE STUDIO — COFFEE-BROWN LUXURY THEME */
+:root{
+  --rss-brown:#21160f;
+  --rss-brown-deep:#120c08;
+  --rss-brown-card:#342519;
+  --rss-gold:#d8b46a;
+  --rss-cream:#f2e8d8;
+}
+body{background:var(--rss-brown);color:var(--rss-cream)}
+nav{background:var(--rss-brown-deep);border-bottom:1px solid rgba(216,180,106,.35)}
+.logo,footer h3{color:var(--rss-gold)}
+nav ul li a{color:#f5eadb}
+nav ul li a:hover{color:var(--rss-gold)}
+section{scroll-margin-top:90px}
+h2{color:var(--rss-gold)}
+#about,#contact{background:#2a1d14;color:var(--rss-cream)}
+#services,#gallery,#map{background:var(--rss-brown);color:var(--rss-cream)}
+#services .card,#contact .contact-card{background:var(--rss-brown-card);color:var(--rss-cream);border:1px solid rgba(216,180,106,.2)}
+#services .card p,#contact .contact-card p,#contact .contact-card a{color:#eadcc8}
+#services .card h3,#contact .contact-card h3{color:var(--rss-gold)}
+#gallery .work-video{background:var(--rss-brown-card)}
+#gallery .work-video p{color:var(--rss-cream)}
+#gallery .video-heading h3{color:var(--rss-gold)}
+#gallery .video-heading p,#gallery .section-intro{color:#d4c1a8}
+#why-us{background:var(--rss-brown-deep);color:var(--rss-cream)}
+#why-us h2,#why-us .card h3{color:var(--rss-gold)}
+#why-us .card{background:#302116;color:var(--rss-cream);border:1px solid rgba(216,180,106,.22)}
+footer{background:#100b08;border-top:1px solid rgba(216,180,106,.25)}
+.contact-card a:hover{color:var(--rss-gold)}
+
+/* OPENING FULL-SCREEN PROJECT SLIDESHOW */
+.opening-showcase{
+  position:relative;width:100%;height:100svh;min-height:560px;max-height:980px;
+  overflow:hidden;background:var(--rss-brown-deep);padding:0
+}
+.opening-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease}
+.opening-slide.is-active{opacity:1;visibility:visible;z-index:1}
+.opening-slide>img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.opening-slide:after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(14,9,6,.86) 0%,rgba(14,9,6,.58) 42%,rgba(14,9,6,.08) 100%),
+             linear-gradient(0deg,rgba(14,9,6,.45),transparent 42%)
+}
+.opening-caption{
+  position:absolute;z-index:2;left:10%;top:50%;transform:translateY(-50%);
+  max-width:760px;color:#fff
+}
+.opening-caption>span{color:#e5c27b;font-size:12px;letter-spacing:4px;font-weight:700}
+.opening-caption h1{
+  font-size:clamp(38px,5.2vw,76px);line-height:1.08;margin:18px 0;
+  color:#fff;text-shadow:0 4px 25px rgba(0,0,0,.75)
+}
+.opening-caption p{font-size:clamp(16px,2vw,23px);color:#f0dfc4}
+.opening-cta{
+  display:inline-flex;gap:14px;align-items:center;margin-top:28px;padding:14px 27px;
+  border-radius:30px;background:var(--rss-gold);color:#1c120b;text-decoration:none;font-weight:700;
+  box-shadow:0 8px 25px rgba(0,0,0,.25);transition:transform .2s ease,background .2s ease
+}
+.opening-cta:hover{background:#efcf8b;transform:translateY(-2px)}
+.opening-brand{
+  position:absolute;z-index:3;top:28px;left:5%;color:#f4d18a;font-weight:700;
+  letter-spacing:2px;font-size:clamp(13px,1.5vw,19px);text-shadow:0 2px 8px #000
+}
+.opening-brand span{display:block;font-size:10px;letter-spacing:3px;color:#fff;margin-top:5px}
+.opening-arrow{
+  position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:48px;height:48px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(20,12,7,.45);
+  color:#fff;font-size:20px;cursor:pointer;transition:background .2s ease,color .2s ease
+}
+.opening-arrow:hover{background:var(--rss-gold);color:#1b1008}
+.opening-prev{left:24px}.opening-next{right:24px}
+.opening-dots{position:absolute;z-index:4;bottom:62px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.opening-dot{width:9px;height:9px;border:0;border-radius:50%;background:rgba(255,255,255,.55);padding:0;cursor:pointer}
+.opening-dot.is-active{background:var(--rss-gold);transform:scale(1.35)}
+.opening-count{position:absolute;z-index:4;right:34px;bottom:55px;color:#fff;font-size:12px;letter-spacing:2px}
+.scroll-cue{
+  position:absolute;z-index:4;bottom:20px;left:50%;transform:translateX(-50%);
+  color:#f2dfbf;text-decoration:none;font-size:10px;letter-spacing:3px;white-space:nowrap
+}
+.scroll-cue span{font-size:17px;margin-left:8px;color:var(--rss-gold)}
+@media(max-width:768px){
+  .opening-showcase{height:82svh;min-height:540px;max-height:760px}
+  .opening-slide>img{object-position:58% center}
+  .opening-slide:after{background:linear-gradient(90deg,rgba(14,9,6,.78),rgba(14,9,6,.25)),linear-gradient(0deg,rgba(14,9,6,.5),transparent 55%)}
+  .opening-caption{left:9%;right:9%;top:53%}
+  .opening-caption h1{font-size:clamp(32px,9vw,48px)}
+  .opening-caption>span{font-size:9px;letter-spacing:2px}
+  .opening-brand{top:18px;left:7%;font-size:13px}
+  .opening-brand span{font-size:8px;letter-spacing:1.5px}
+  .opening-arrow{width:36px;height:36px;font-size:15px}
+  .opening-prev{left:10px}.opening-next{right:10px}
+  .opening-dots{bottom:58px}
+  .opening-count{right:14px;bottom:53px}
+  .scroll-cue{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.opening-slide{transition:none}}

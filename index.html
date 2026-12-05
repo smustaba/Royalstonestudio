@@ -22,7 +22,43 @@ content="Granite Hyderabad, Tiles Hyderabad, Marble Hyderabad, Quartz Hyderabad,
 
 <body>
 
-<nav aria-label="Main Navigation">
+
+
+<section class="opening-showcase" aria-label="Royal Stone Studio opening slideshow" data-opening-slideshow>
+  <div class="opening-slide is-active" aria-hidden="false">
+    <img src="assets/projects/hero-bg-showcase.jpg" alt="Luxury marble showroom and stone reception">
+    <div class="opening-caption">
+      <span>ROYAL STONE STUDIO</span>
+      <h1>Crafted in Stone.<br>Designed to Last.</h1>
+      <p>Premium Granite • Tiles • Marble • Quartz</p>
+      <a class="opening-cta" href="#contact">Get Free Quote <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="opening-slide" aria-hidden="true">
+    <img src="assets/projects/project-01.jpg" alt="Royal Stone Studio completed project">
+    <div class="opening-caption"><span>OUR COMPLETED WORK</span><h1>Beautiful Surfaces for Every Space</h1><p>Premium materials with quality craftsmanship</p></div>
+  </div>
+  <div class="opening-slide" aria-hidden="true">
+    <img src="assets/projects/project-03.jpg" alt="Kitchen and interior stone project">
+    <div class="opening-caption"><span>DESIGN • QUALITY • CRAFTSMANSHIP</span><h1>Make Every Corner Special</h1><p>Explore our granite, tile and marble work</p></div>
+  </div>
+  <div class="opening-slide" aria-hidden="true">
+    <img src="assets/projects/project-07.jpg" alt="Stone flooring project">
+    <div class="opening-caption"><span>MADE FOR YOUR SPACE</span><h1>Timeless Finishes. Lasting Beauty.</h1><p>Residential and commercial stone solutions</p></div>
+  </div>
+  <div class="opening-slide" aria-hidden="true">
+    <img src="assets/projects/project-10.jpg" alt="Completed marble flooring project">
+    <div class="opening-caption"><span>LET'S BUILD SOMETHING BEAUTIFUL</span><h1>Bring Your Vision to Life</h1><p>Talk to our team about your next project</p><a class="opening-cta" href="#contact">Contact Us <span aria-hidden="true">→</span></a></div>
+  </div>
+  <button class="opening-arrow opening-prev" type="button" aria-label="Previous slide">&#10094;</button>
+  <button class="opening-arrow opening-next" type="button" aria-label="Next slide">&#10095;</button>
+  <div class="opening-brand">ROYAL STONE STUDIO <span>GRANITE • TILES • MARBLE • QUARTZ</span></div>
+  <div class="opening-dots" aria-label="Choose opening slide"></div>
+  <div class="opening-count">01 / 05</div>
+  <a class="scroll-cue" href="#site-navigation">EXPLORE WEBSITE <span>↓</span></a>
+</section>
+
+<nav id="site-navigation" aria-label="Main Navigation">
 
     <div class="logo">
         ROYAL STONE STUDIO
@@ -42,26 +78,6 @@ content="Granite Hyderabad, Tiles Hyderabad, Marble Hyderabad, Quartz Hyderabad,
     </div>
 
 </nav>
-
-<section class="hero">
-
-    <div class="hero-content">
-
-        <h1>
-            Transforming Natural Stone Into Timeless Masterpieces
-        </h1>
-
-        <p>
-            Premium Granite • Tiles • Marble • Quartz Fabrication & Installation
-        </p>
-
-        <a href="#contact" class="btn">
-            Get Free Quote
-        </a>
-
-    </div>
-
-</section>
 
 <section id="featured-projects" class="featured-projects" aria-label="Featured completed projects">
   <div class="container">
@@ -273,6 +289,9 @@ content="Granite Hyderabad, Tiles Hyderabad, Marble Hyderabad, Quartz Hyderabad,
       <div class="work-video"><video controls preload="metadata" playsinline poster="assets/projects/project-09.jpg">
       <source src="assets/projects/project-video-03.mp4" type="video/mp4">Your browser does not support the video tag.
     </video><p>Completed Project Video 3</p></div>
+      <div class="work-video"><video controls preload="metadata" playsinline poster="assets/projects/project-12.jpg">
+        <source src="assets/projects/project-video-04.mp4" type="video/mp4">Your browser does not support the video tag.
+      </video><p>Completed Project Video 4</p></div>
     </div>
   </div>
 </section>
@@ -494,6 +513,54 @@ aria-label="Chat With Royal Stone Studio On WhatsApp">
   root.addEventListener('mouseleave', () => { paused = false; start(); });
   root.addEventListener('focusin', () => { paused = true; stop(); });
   root.addEventListener('focusout', () => { paused = false; start(); });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  show(0);
+  start();
+})();
+</script>
+
+
+<script>
+(() => {
+  const root = document.querySelector('[data-opening-slideshow]');
+  if (!root) return;
+  const slides = Array.from(root.querySelectorAll('.opening-slide'));
+  const dotsWrap = root.querySelector('.opening-dots');
+  const counter = root.querySelector('.opening-count');
+  let active = 0;
+  let timer;
+  const dots = slides.map((slide, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'opening-dot';
+    dot.setAttribute('aria-label', `Show opening slide ${index + 1}`);
+    dot.addEventListener('click', () => { show(index); restart(); });
+    dotsWrap.appendChild(dot);
+    return dot;
+  });
+  function show(index) {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const selected = i === active;
+      slide.classList.toggle('is-active', selected);
+      slide.setAttribute('aria-hidden', String(!selected));
+      dots[i].classList.toggle('is-active', selected);
+      dots[i].setAttribute('aria-current', selected ? 'true' : 'false');
+    });
+    counter.textContent = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  }
+  function stop() { clearInterval(timer); }
+  function start() {
+    stop();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(() => show(active + 1), 5000);
+    }
+  }
+  function restart() { start(); }
+  root.querySelector('.opening-prev').addEventListener('click', () => { show(active - 1); restart(); });
+  root.querySelector('.opening-next').addEventListener('click', () => { show(active + 1); restart(); });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
   show(0);
   start();
