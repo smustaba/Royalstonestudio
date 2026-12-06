@@ -39,12 +39,31 @@
   </header>
 
   <main>
-    <section class="hero" id="home">
+    <section class="hero" id="home" aria-label="Featured completed projects">
+      <div class="hero-slides" aria-hidden="true">
+        <img class="hero-slide active" src="assets/projects/project-01.jpg" alt="">
+        <img class="hero-slide" src="assets/projects/project-06.jpg" alt="">
+        <img class="hero-slide" src="assets/projects/project-12.jpg" alt="">
+        <img class="hero-slide" src="assets/projects/project-18.jpg" alt="">
+        <img class="hero-slide" src="assets/projects/project22.jpeg" alt="">
+      </div>
       <div class="hero-content">
         <h1>Transforming<br><em>Natural Stone Into<br>Timeless Masterpieces</em></h1>
         <span class="hero-rule" aria-hidden="true"></span>
         <p>Premium Granite <b>•</b> Tiles <b>•</b> Marble <b>•</b> Quartz Fabrication &amp; Installation</p>
-        <a href="#contact" class="btn">Get Free Quote <span aria-hidden="true">→</span></a>
+        <a href="#gallery" class="btn">View Our Work <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-controls" aria-label="Hero slideshow controls">
+        <button class="hero-arrow" type="button" data-direction="prev" aria-label="Previous project">‹</button>
+        <div class="hero-dots" role="group" aria-label="Choose project">
+          <button class="hero-dot active" type="button" aria-label="Show project 1" aria-current="true"></button>
+          <button class="hero-dot" type="button" aria-label="Show project 2"></button>
+          <button class="hero-dot" type="button" aria-label="Show project 3"></button>
+          <button class="hero-dot" type="button" aria-label="Show project 4"></button>
+          <button class="hero-dot" type="button" aria-label="Show project 5"></button>
+        </div>
+        <button class="hero-arrow" type="button" data-direction="next" aria-label="Next project">›</button>
+        <button class="hero-pause" type="button" aria-pressed="false">Ⅱ Pause</button>
       </div>
     </section>
 
@@ -165,5 +184,60 @@
     <small>© 2026 Royal Stone Studio. All Rights Reserved.</small>
   </footer>
   <a class="whatsapp-float" href="https://wa.me/919912905621" target="_blank" rel="noopener noreferrer" aria-label="Chat with Royal Stone Studio on WhatsApp">◉</a>
+
+  <script>
+    (() => {
+      const hero = document.querySelector('.hero');
+      const slides = [...document.querySelectorAll('.hero-slide')];
+      const dots = [...document.querySelectorAll('.hero-dot')];
+      const pause = document.querySelector('.hero-pause');
+      const previous = document.querySelector('[data-direction="prev"]');
+      const next = document.querySelector('[data-direction="next"]');
+      let current = 0;
+      let timer = null;
+
+      function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === current);
+          if (i === current) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      }
+
+      function stop() {
+        window.clearInterval(timer);
+        timer = null;
+        pause.textContent = '▶ Play';
+        pause.setAttribute('aria-pressed', 'true');
+      }
+
+      function start() {
+        if (timer) return;
+        timer = window.setInterval(() => show(current + 1), 5000);
+        pause.textContent = 'Ⅱ Pause';
+        pause.setAttribute('aria-pressed', 'false');
+      }
+
+      previous.addEventListener('click', () => show(current - 1));
+      next.addEventListener('click', () => show(current + 1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+      pause.addEventListener('click', () => timer ? stop() : start());
+      hero.addEventListener('mouseenter', () => { if (timer) stop(); });
+      hero.addEventListener('mouseleave', () => {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+      });
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+    })();
+  </script>
 </body>
 </html>
