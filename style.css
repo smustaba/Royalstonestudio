@@ -109,18 +109,18 @@ section:not(.hero):not(.stats) h2 { color:#211f1a; font:600 clamp(34px,4vw,52px)
 #why-us h2 { color:var(--gold)!important; }
 
 .contact-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
-.contact-card { min-width:0; min-height:260px; padding:28px 24px; border:1.5px solid #D8B66A; border-radius:12px; background:#F2EBDD; color:#39271E; box-shadow:0 10px 28px rgba(0,0,0,.22); }
-.contact-card h3 { margin:0 0 16px; color:#A47A27; font:700 23px 'Playfair Display',Georgia,serif; }
+.contact-card { min-width:0; min-height:260px; padding:28px 24px; border:1.5px solid var(--gold); border-radius:12px; background:var(--coffee); color:#F2E6D0; box-shadow:0 10px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(242,230,208,.04); }
+.contact-card h3 { margin:0 0 16px; color:var(--gold-light); font:700 23px 'Playfair Display',Georgia,serif; }
 .contact-card p,
 .contact-card address,
 .contact-card li,
 .contact-card span,
-.contact-card div { color:#39271E; font-family:'Montserrat',Arial,sans-serif; font-size:15px; font-weight:500; line-height:1.8; }
+.contact-card div { color:#F2E6D0; font-family:'Montserrat',Arial,sans-serif; font-size:15px; font-weight:500; line-height:1.8; }
 .contact-card address { font-style:normal; }
-.contact-card a { color:#39271E; font-weight:600; overflow-wrap:anywhere; text-decoration:underline; text-decoration-color:#A47A27; text-underline-offset:3px; }
-.contact-card a:hover { color:#8A5E16; }
+.contact-card a { color:#F2E6D0; font-weight:600; overflow-wrap:anywhere; text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:3px; }
+.contact-card a:hover { color:var(--gold-light); }
 .contact-card p { margin:8px 0; }
-.contact-card h3::after { content:''; display:block; height:1px; margin-top:13px; background:rgba(164,122,39,.45); }
+.contact-card h3::after { content:''; display:block; height:1px; margin-top:13px; background:rgba(227,184,68,.55); }
 #map { background:#eee9df; }
 #map iframe { display:block; width:100%; height:420px; border:0; border-radius:9px; }
 .contact-action { margin-top:28px; text-align:center; }
