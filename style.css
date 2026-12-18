@@ -46,7 +46,7 @@ body { margin: 0; background: var(--coffee); color: var(--paper); overflow-x: hi
 .hero-dot { width:9px; height:9px; flex:0 0 auto; padding:0; border:1px solid #fff; border-radius:50%; background:rgba(8,8,7,.6); cursor:pointer; }
 .hero-dot.active { width:22px; border-color:var(--gold); border-radius:8px; background:var(--gold); }
 .hero-pause { min-height:38px; flex:0 0 auto; padding:0 13px; border:1px solid rgba(255,255,255,.75); border-radius:22px; background:rgba(8,8,7,.78); color:#fff; cursor:pointer; font:inherit; font-size:13px; }
-.stats { display:grid; grid-template-columns:repeat(5,1fr); gap:0; padding:14px 28px; background:#090908; border-top:1px solid rgba(227,184,68,.45); }
+.stats { display:grid; grid-template-columns:repeat(5,1fr); gap:0; padding:14px 28px; background:var(--coffee); border-top:1px solid rgba(227,184,68,.45); }
 .stat-box { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:132px; padding:6px 12px; }
 .stat-box+.stat-box::before { content:''; position:absolute; top:10%; bottom:10%; left:0; width:1px; background:var(--gold); }
 .stat-box .stat-icon { color:var(--gold); font-size:43px; line-height:1; }
