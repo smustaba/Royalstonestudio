@@ -65,11 +65,33 @@ section:not(.hero):not(.stats) h2 { color:#211f1a; font:600 clamp(34px,4vw,52px)
 #contact .section-intro,
 #contact .center-text { color:#F2E6D0; }
 .center-text { max-width:880px; margin:0 auto; color:#5e5a52; font-size:17px; line-height:1.9; text-align:center; }
-#services { background:#fff; }
+#services { background:var(--coffee); }
+#services .section-eyebrow,
+#why-us .section-eyebrow { color:var(--gold-light); }
+#services h2,
+#why-us h2 { color:var(--gold)!important; }
+#services .card,
+#why-us .card {
+  background:var(--coffee);
+  border:1.5px solid var(--gold);
+  color:#F2E6D0;
+  box-shadow:0 8px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(242,230,208,.04);
+}
+#services .card h3,
+#why-us .card h3 { color:var(--gold-light); }
+#services .card p,
+#why-us .card p { color:#F2E6D0; }
+#services .card:hover,
+#why-us .card:hover {
+  border-color:var(--gold-light);
+  box-shadow:0 12px 30px rgba(0,0,0,.36), 0 0 0 1px rgba(227,184,68,.12);
+  transform:translateY(-3px);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
 .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
-.card { padding:35px; border:1px solid #e8dfcd; border-radius:10px; background:#fff; box-shadow:0 8px 22px rgba(43,35,19,.05); }
-.card h3 { margin:0 0 12px; color:#98731f; font-family:'Playfair Display',Georgia,serif; }
-.card p { margin:0; line-height:1.7; }
+.card { padding:35px; border:1.5px solid var(--gold); border-radius:10px; background:var(--coffee); color:#F2E6D0; box-shadow:0 8px 22px rgba(43,22,14,.16); }
+.card h3 { margin:0 0 12px; color:var(--gold-light); font-family:'Playfair Display',Georgia,serif; }
+.card p { margin:0; color:#F2E6D0; line-height:1.7; }
 .our-work { background:#f0ece4; }
 .section-intro { max-width:700px; margin:0 auto 34px; color:#69645b; text-align:center; line-height:1.7; }
 .project-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -85,8 +107,7 @@ section:not(.hero):not(.stats) h2 { color:#211f1a; font:600 clamp(34px,4vw,52px)
 .work-video video { display:block; width:100%; aspect-ratio:16/9; background:#111; object-fit:cover; }
 #why-us { background:var(--coffee); color:#fff; }
 #why-us h2 { color:var(--gold)!important; }
-#why-us .card { border-color:#3e3524; background:#1c1a15; }
-#why-us .card h3 { color:var(--gold-light); }
+
 .contact-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
 .contact-card { min-width:0; min-height:260px; padding:28px 24px; border:1.5px solid #D8B66A; border-radius:12px; background:#F2EBDD; color:#39271E; box-shadow:0 10px 28px rgba(0,0,0,.22); }
 .contact-card h3 { margin:0 0 16px; color:#A47A27; font:700 23px 'Playfair Display',Georgia,serif; }
