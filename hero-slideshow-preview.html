@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero Slideshow Mock Preview | Royal Stone Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --gold:#e3b844; --gold-light:#f2cb68; --black:#080807; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#080807; color:#fff; font-family:'DM Sans',Arial,sans-serif; }
+    .topbar { min-height:96px; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:12px clamp(18px,4vw,52px); border-bottom:1px solid rgba(227,184,68,.8); background:#080807; }
+    .brand { display:flex; align-items:center; gap:12px; color:inherit; text-decoration:none; }
+    .mark { width:58px; height:68px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-right:2px solid var(--gold); padding-right:9px; }
+    .mark span:first-child { color:var(--gold); font-size:20px; }
+    .mark span:last-child { color:var(--gold-light); font-family:'Playfair Display',serif; font-size:34px; }
+    .brand-copy strong { display:block; color:var(--gold-light); font-family:'Playfair Display',serif; font-size:clamp(18px,2.5vw,34px); }
+    .brand-copy small { color:#eee9df; }
+    .contacts { display:flex; gap:10px; }
+    .pill { display:flex; align-items:center; min-height:54px; padding:8px 14px; border:1.5px solid var(--gold); border-radius:18px; color:#fff; text-decoration:none; font-size:13px; }
+    .whatsapp { border:0; background:#08a51b; }
+    nav { height:56px; display:flex; justify-content:center; background:#0b0b09; border-bottom:1px solid rgba(227,184,68,.75); }
+    nav a { min-width:160px; display:grid; place-items:center; border-right:1px solid rgba(227,184,68,.7); color:#fff; font-family:'Playfair Display',serif; font-size:20px; text-decoration:none; }
+    nav a:first-child { border-left:1px solid rgba(227,184,68,.7); }
+    .hero { position:relative; min-height:clamp(520px,48vw,690px); display:flex; align-items:center; overflow:hidden; background:#111; }
+    .hero-slide { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s ease; }
+    .hero-slide.active { opacity:1; }
+    .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.58) 48%,rgba(0,0,0,.12) 100%); }
+    .hero-content { position:relative; z-index:2; width:min(760px,70%); padding:55px clamp(24px,6vw,76px); }
+    .hero h1 { margin:0 0 22px; font-family:'Playfair Display',Georgia,serif; font-size:clamp(43px,5.3vw,76px); line-height:1.07; letter-spacing:-1.5px; }
+    .hero h1 em { color:var(--gold); font-style:normal; }
+    .rule { width:172px; height:5px; margin-bottom:18px; background:var(--gold); }
+    .hero p { margin:0 0 30px; font-family:'Playfair Display',serif; font-size:clamp(16px,1.8vw,24px); line-height:1.5; }
+    .hero p b { color:var(--gold); }
+    .cta { display:inline-flex; align-items:center; gap:20px; padding:14px 30px; border-radius:40px; background:var(--gold); color:#111; font-weight:700; text-decoration:none; }
+    .hero-controls { position:absolute; z-index:3; right:clamp(18px,4vw,52px); bottom:28px; display:flex; align-items:center; gap:10px; }
+    .arrow { width:46px; height:46px; border:1px solid rgba(255,255,255,.75); border-radius:50%; background:rgba(8,8,7,.72); color:#fff; cursor:pointer; font-size:24px; }
+    .dots { display:flex; gap:7px; }
+    .dot { width:8px; height:8px; padding:0; border:1px solid #fff; border-radius:50%; background:transparent; cursor:pointer; }
+    .dot.active { background:var(--gold); border-color:var(--gold); }
+    .pause { min-height:46px; padding:0 15px; border:1px solid rgba(255,255,255,.75); border-radius:24px; background:rgba(8,8,7,.72); color:#fff; cursor:pointer; }
+    .stats { display:grid; grid-template-columns:repeat(5,1fr); background:#090908; border-top:1px solid rgba(227,184,68,.45); }
+    .stat { min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-right:1px solid rgba(227,184,68,.22); text-align:center; }
+    .stat h2 { margin:4px 0 0; color:var(--gold); font-family:'Playfair Display',serif; font-size:34px; }
+    .stat p { margin:0; font-family:'Playfair Display',serif; }
+    .notice { position:fixed; z-index:20; right:18px; bottom:18px; max-width:290px; padding:12px 16px; border:1px solid var(--gold); border-radius:8px; background:#171613; box-shadow:0 10px 30px rgba(0,0,0,.5); font-size:13px; }
+    @media (max-width:800px) {
+      .topbar { min-height:82px; }
+      .contacts { display:none; }
+      nav a { min-width:0; flex:1; font-size:16px; }
+      .hero { min-height:560px; align-items:flex-end; }
+      .hero::after { background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.43) 58%,rgba(0,0,0,.12) 100%); }
+      .hero-content { width:100%; padding:48px 22px 110px; }
+      .hero h1 { font-size:clamp(40px,11vw,58px); }
+      .hero-controls { right:16px; bottom:24px; }
+      .stats { grid-template-columns:repeat(2,1fr); }
+      .stat:last-child { grid-column:1/-1; }
+      .notice { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="#">
+        <span class="mark"><span>♛</span><span>RS</span></span>
+        <span class="brand-copy"><strong>ROYAL STONE STUDIO</strong><small>Granite • Tiles • Marble • Quartz</small></span>
+      </a>
+      <div class="contacts">
+        <a class="pill" href="tel:+919912905621">☎ &nbsp;+91 9912905621</a>
+        <a class="pill whatsapp" href="https://wa.me/919912905621">WhatsApp</a>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="#">About</a><a href="#">Services</a><a href="#">Gallery</a><a href="#">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-label="Featured completed projects">
+      <img class="hero-slide active" src="assets/projects/project-01.jpg" alt="Featured completed project 1">
+      <img class="hero-slide" src="assets/projects/project-06.jpg" alt="Featured completed project 6">
+      <img class="hero-slide" src="assets/projects/project-12.jpg" alt="Featured completed project 12">
+      <img class="hero-slide" src="assets/projects/project-18.jpg" alt="Featured completed project 18">
+      <img class="hero-slide" src="assets/projects/project22.jpeg" alt="Featured completed project 22">
+      <div class="hero-content">
+        <h1>Transforming<br><em>Natural Stone Into<br>Timeless Masterpieces</em></h1>
+        <div class="rule"></div>
+        <p>Premium Granite <b>•</b> Tiles <b>•</b> Marble <b>•</b> Quartz Fabrication &amp; Installation</p>
+        <a class="cta" href="#gallery">View Our Work <span>→</span></a>
+      </div>
+      <div class="hero-controls" aria-label="Slideshow controls">
+        <button class="arrow previous" type="button" aria-label="Previous project">‹</button>
+        <div class="dots" aria-label="Choose project">
+          <button class="dot active" type="button" aria-label="Project 1"></button>
+          <button class="dot" type="button" aria-label="Project 2"></button>
+          <button class="dot" type="button" aria-label="Project 3"></button>
+          <button class="dot" type="button" aria-label="Project 4"></button>
+          <button class="dot" type="button" aria-label="Project 5"></button>
+        </div>
+        <button class="arrow next" type="button" aria-label="Next project">›</button>
+        <button class="pause" type="button" aria-pressed="false">Ⅱ Pause</button>
+      </div>
+    </section>
+    <section class="stats" aria-label="Our materials and experience">
+      <div class="stat"><h2>100+</h2><p>Projects Completed</p></div>
+      <div class="stat"><h2>Granite</h2><p>Premium Countertops</p></div>
+      <div class="stat"><h2>Tiles</h2><p>Premium Tiles</p></div>
+      <div class="stat"><h2>Marble</h2><p>Luxury Flooring</p></div>
+      <div class="stat"><h2>Quartz</h2><p>Modern Surfaces</p></div>
+    </section>
+  </main>
+  <div class="notice">Mock preview only — not connected to the live gallery yet.</div>
+  <script>
+    const slides=[...document.querySelectorAll('.hero-slide')];
+    const dots=[...document.querySelectorAll('.dot')];
+    const pause=document.querySelector('.pause');
+    let index=0,timer=null;
+    function show(next){
+      index=(next+slides.length)%slides.length;
+      slides.forEach((slide,i)=>slide.classList.toggle('active',i===index));
+      dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));
+    }
+    function start(){
+      if(timer)return;
+      timer=setInterval(()=>show(index+1),5000);
+      pause.textContent='Ⅱ Pause'; pause.setAttribute('aria-pressed','false');
+    }
+    function stop(){ clearInterval(timer); timer=null; pause.textContent='▶ Play'; pause.setAttribute('aria-pressed','true'); }
+    document.querySelector('.previous').addEventListener('click',()=>show(index-1));
+    document.querySelector('.next').addEventListener('click',()=>show(index+1));
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
+    pause.addEventListener('click',()=>timer?stop():start());
+    document.addEventListener('keydown',event=>{ if(event.key==='ArrowLeft')show(index-1); if(event.key==='ArrowRight')show(index+1); });
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+  </style>
+</head>
+<body>
+</body>
+</html>
